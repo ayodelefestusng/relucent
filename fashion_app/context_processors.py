@@ -1,6 +1,6 @@
 from django.templatetags.static import static
 from decimal import Decimal
-from .models import Cart, Wishlist, Collection, HomepageVideo, Category
+from .models import Cart, Wishlist, Collection, HomepageHero, HomepageVideo, Category
 
 CURRENCY_SYMBOLS = {
     'NGN': '₦',
@@ -11,7 +11,7 @@ CURRENCY_SYMBOLS = {
 
 EXCHANGE_RATES = {
     'NGN': Decimal('1'),
-    'USD': Decimal('0.00067'),
+    'USD': Decimal('1') / Decimal('1400'),
     'GBP': Decimal('0.00052'),
     'EUR': Decimal('0.00061'),
 }
@@ -61,6 +61,8 @@ def relucent_global_context(request):
 
     # Carousel images (4 random active collections with banners)
     carousel_images = Collection.objects.filter(is_active=True, banner_image_url__isnull=False).order_by('?')[:4]
+    # Homepage hero (first active)
+    homepage_hero = HomepageHero.objects.filter(is_active=True).first()
     # Homepage video (first active)
     homepage_video = HomepageVideo.objects.filter(is_active=True).first()
 
@@ -86,5 +88,6 @@ def relucent_global_context(request):
         'NAV_MEN_CATEGORIES': nav_men_categories,
         'NAV_COLLECTIONS': nav_collections,
         'CAROUSEL_IMAGES': carousel_images,
+        'HOMEPAGE_HERO': homepage_hero,
         'HOMEPAGE_VIDEO': homepage_video,
     }

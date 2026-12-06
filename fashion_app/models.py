@@ -190,7 +190,7 @@ class Product(models.Model):
 
     def get_price(self, currency='NGN'):
         # Exchange rates relative to NGN
-        rates = {'NGN': Decimal('1'), 'USD': Decimal('0.00067'), 'GBP': Decimal('0.00052'), 'EUR': Decimal('0.00061')}
+        rates = {'NGN': Decimal('1'), 'USD': Decimal('1') / Decimal('1400'), 'GBP': Decimal('0.00052'), 'EUR': Decimal('0.00061')}
         rate = rates.get(currency.upper(), Decimal('1'))
         raw = (self.price_ngn * rate)
         if currency.upper() == 'NGN':
@@ -200,12 +200,25 @@ class Product(models.Model):
     def get_discount_price(self, currency='NGN'):
         if not self.discount_price_ngn:
             return None
-        rates = {'NGN': Decimal('1'), 'USD': Decimal('0.00067'), 'GBP': Decimal('0.00052'), 'EUR': Decimal('0.00061')}
+        rates = {'NGN': Decimal('1'), 'USD': Decimal('1') / Decimal('1400'), 'GBP': Decimal('0.00052'), 'EUR': Decimal('0.00061')}
         rate = rates.get(currency.upper(), Decimal('1'))
         raw = (self.discount_price_ngn * rate)
         if currency.upper() == 'NGN':
             return int(round(raw))
         return round(raw, 2)
+
+
+class HomepageHero(models.Model):
+    title = models.CharField(max_length=150, default='Homepage Hero Banner')
+    image = models.ImageField(upload_to='hero/', help_text='Upload homepage hero background image')
+    is_active = models.BooleanField(default=True)
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        verbose_name = 'Homepage Hero'
+        verbose_name_plural = 'Homepage Heroes'
 
 
 class HomepageVideo(models.Model):
@@ -277,7 +290,7 @@ class Cart(models.Model):
         return total
 
     def get_subtotal(self, currency='NGN'):
-        rates = {'NGN': Decimal('1'), 'USD': Decimal('0.00067'), 'GBP': Decimal('0.00052'), 'EUR': Decimal('0.00061')}
+        rates = {'NGN': Decimal('1'), 'USD': Decimal('1') / Decimal('1400'), 'GBP': Decimal('0.00052'), 'EUR': Decimal('0.00061')}
         rate = rates.get(currency.upper(), Decimal('1'))
         raw = self.subtotal_ngn * rate
         if currency.upper() == 'NGN':
@@ -318,7 +331,7 @@ class CartItem(models.Model):
         return self.unit_price_ngn * self.quantity
 
     def get_line_total(self, currency='NGN'):
-        rates = {'NGN': Decimal('1'), 'USD': Decimal('0.00067'), 'GBP': Decimal('0.00052'), 'EUR': Decimal('0.00061')}
+        rates = {'NGN': Decimal('1'), 'USD': Decimal('1') / Decimal('1400'), 'GBP': Decimal('0.00052'), 'EUR': Decimal('0.00061')}
         rate = rates.get(currency.upper(), Decimal('1'))
         raw = self.line_total_ngn * rate
         if currency.upper() == 'NGN':

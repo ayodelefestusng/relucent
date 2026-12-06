@@ -6,7 +6,7 @@ from .models import (
     User, Address, Category, Collection, Color, Size,
     Product, ProductImage, ProductVariant, Cart, CartItem, Wishlist,
     Coupon, Order, OrderItem, Review, NewsletterSubscriber, RecentlyViewed,
-    HomepageVideo,
+    HomepageHero, HomepageVideo,
 )
 
 
@@ -171,3 +171,9 @@ class NewsletterSubscriberAdmin(admin.ModelAdmin):
 class UserAdmin(admin.ModelAdmin):
     list_display = ('username', 'email', 'loyalty_tier', 'loyalty_points', 'is_staff')
     list_filter = ('loyalty_tier', 'is_staff', 'is_active')
+
+
+@admin.register(HomepageHero)
+class HomepageHeroAdmin(admin.ModelAdmin):
+    list_display = ('title', 'is_active')
+    list_editable = ('is_active',)

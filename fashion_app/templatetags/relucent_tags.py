@@ -5,7 +5,7 @@ register = template.Library()
 
 EXCHANGE_RATES = {
     'NGN': Decimal('1'),
-    'USD': Decimal('0.00067'),
+    'USD': Decimal('1') / Decimal('1400'),
     'GBP': Decimal('0.00052'),
     'EUR': Decimal('0.00061'),
 }
